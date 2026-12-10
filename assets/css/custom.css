@@ -674,45 +674,11 @@ html {
 }
 
 /* ----- Projects ----- */
-.project-featured {
-  display: grid;
-  gap: 0;
-  border: 1px solid var(--border);
-  border-radius: 1.35rem;
-  overflow: hidden;
-  background: var(--bg-elevated);
-  margin-bottom: 1.25rem;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.project-featured:hover {
-  border-color: rgba(45, 212, 191, 0.35);
-  box-shadow: var(--shadow);
-}
-
-@media (min-width: 860px) {
-  .project-featured {
-    grid-template-columns: 1.15fr 1fr;
-  }
-}
-
 .project-media {
   min-height: 0;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   background: var(--bg-soft);
   overflow: hidden;
-}
-
-.project-featured .project-media {
-  min-height: 0;
-}
-
-@media (min-width: 860px) {
-  .project-featured .project-media {
-    aspect-ratio: auto;
-    height: 100%;
-    min-height: 100%;
-  }
 }
 
 .project-media img {
@@ -728,15 +694,6 @@ html {
   display: flex;
   flex-direction: column;
   justify-content: center;
-}
-
-.project-label {
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-  font-weight: 600;
-  margin-bottom: 0.5rem;
 }
 
 .project-body h3 {
@@ -781,17 +738,8 @@ html {
 
 .project-grid {
   display: grid;
+  grid-template-columns: 1fr;
   gap: 1.15rem;
-}
-
-@media (min-width: 700px) {
-  .project-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .project-grid:has(.project-card:only-child) {
-    grid-template-columns: 1fr;
-  }
 }
 
 .project-card {
@@ -809,16 +757,35 @@ html {
   border-color: rgba(45, 212, 191, 0.35);
 }
 
-.project-card .project-media {
-  aspect-ratio: 16 / 9;
-}
-
 .project-card .project-body {
   flex: 1;
 }
 
-.project-card h3 {
-  font-size: 1.2rem;
+@media (min-width: 800px) {
+  .project-card {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    grid-template-rows: 17.5rem;
+  }
+
+  .project-card .project-media {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+
+  .project-card .project-body {
+    min-height: 0;
+    justify-content: center;
+    padding: 1.35rem 1.5rem;
+  }
+
+  .project-card .project-body p {
+    margin-bottom: 0.85rem;
+  }
+
+  .project-card .tech-row {
+    margin-bottom: 0.9rem;
+  }
 }
 
 /* ----- Education / Experience timelines ----- */
